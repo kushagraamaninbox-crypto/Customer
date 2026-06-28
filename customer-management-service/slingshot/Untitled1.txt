@@ -1,0 +1,44 @@
+customer-management-service/
+├── Dockerfile                              # Multi-stage build for AWS EC2
+├── pom.xml                                 # Spring Boot 3.2.5 + dependencies
+└── src/main/
+    ├── java/com/ecommerce/customer/
+    │   ├── CustomerManagementApplication.java
+    │   ├── controller/
+    │   │   ├── CustomerController.java         # /api/v1/customers
+    │   │   └── OrderHistoryController.java     # /api/v1/customers/{id}/order-history
+    │   ├── service/
+    │   │   ├── CustomerService.java            # Interface
+    │   │   ├── OrderHistoryService.java        # Interface
+    │   │   └── impl/
+    │   │       ├── CustomerServiceImpl.java    # Replaces CustomerDelegate
+    │   │       └── OrderHistoryServiceImpl.java # Replaces OrderHistoryDelegate
+    │   ├── repository/
+    │   │   ├── CustomerRepository.java         # Replaces CustomerDAO
+    │   │   └── OrderHistoryRepository.java     # Replaces OrderHistoryDAO
+    │   ├── entity/
+    │   │   ├── Customer.java                   # JPA Entity
+    │   │   ├── CustomerAddress.java            # JPA Entity
+    │   │   ├── OrderHistory.java               # JPA Entity
+    │   │   └── enums/
+    │   │       ├── CustomerType.java           # B2C, B2B, RESELLER, WHOLESALE
+    │   │       └── AddressType.java            # PRIMARY, SHIPPING, BILLING
+    │   ├── dto/
+    │   │   ├── CustomerDTO.java                # Response DTO
+    │   │   ├── CustomerCreateRequest.java      # Create request with validation
+    │   │   ├── CustomerUpdateRequest.java      # Update request with validation
+    │   │   ├── AddressDTO.java                 # Address response DTO
+    │   │   ├── AddressCreateRequest.java       # Address create request
+    │   │   ├── OrderHistoryDTO.java            # Order history response DTO
+    │   │   ├── OrderHistoryCreateRequest.java  # Order history create request
+    │   │   └── ApiResponse.java                # Generic API response wrapper
+    │   └── exception/
+    │       ├── GlobalExceptionHandler.java     # @RestControllerAdvice
+    │       ├── ResourceNotFoundException.java  # 404 errors
+    │       ├── DuplicateResourceException.java # 409 conflicts
+    │       ├── BadRequestException.java        # 400 errors
+    │       └── ErrorResponse.java              # Standardized error DTO
+    └── resources/
+        ├── application.yml                     # Dev (H2) + Prod (MySQL/RDS) profiles
+        ├── schema.sql                          # Database schema with FK & indexes
+        └── data.sql                            # Seed data for lookup tables
